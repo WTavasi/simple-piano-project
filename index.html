@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Piano Simulator</title>
+
+  <!-- Link to external CSS stylesheet -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <h1>Piano Simulator</h1>
+
+  <!-- User controls (voolume, instrument, and transposition) -->
+  <div class="controls">
+
+    <!-- Volume controls -->
+    <div class="control-group">
+      <label for="volumeSlider">Volume</label>
+      <div class="slider-row">
+        <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.6"/>
+        <span class="readout" id="volumeReadout">60%</span>
+      </div>
+    </div>
+
+    <!-- Instrument selector (selects a different sound wave, allowing you to change the sound) -->
+    <div class="control-group">
+      <label for="instrumentSelect">Instrument</label>
+      <select id="instrumentSelect">
+        <option value="piano">Piano</option>
+        <option value="organ">Organ</option>
+        <option value="synth">Synth</option>
+        <option value="flute">Flute</option>
+      </select>
+    </div>
+
+    <!-- Transpose controls (basically allows you to set the pitch higher or lower) -->
+    <div class="control-group">
+      <label for="transposeSlider">Transpose</label>
+      <div class="slider-row">
+        <input type="range" id="transposeSlider" min="-8" max="8" step="1" value="0"/>
+        <span class="readout" id="transposeReadout">0</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- The HTML5 Canvas element -->
+  <div id="canvasWrapper">
+    <canvas id="pianoCanvas"></canvas>
+  </div>
+
+  <!-- Shows the name of the last note played -->
+  <div id="noteDisplay">—</div>
+
+  <p class="hint">
+    Click the keys to play &nbsp;|&nbsp; Use the controls above to adjust volume, instrument, and pitch.
+  </p>
+
+  <script src="piano.js"></script>
+
+</body>
+</html>
